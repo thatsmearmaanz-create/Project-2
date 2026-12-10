@@ -8,7 +8,6 @@ const themeBtn = document.getElementById("themeBtn");
 let selectedCategory = "All";
 let savedItems = [];
 
-// Format the price of a menu item
 function getPrice(price) {
     return "$" + price.toFixed(2);
 }
@@ -83,6 +82,7 @@ filters.forEach(function(button) {
     });
 });
 
+
 if (searchBox) {
     searchBox.addEventListener("input", showItems);
 }
@@ -122,9 +122,6 @@ if (themeBtn) {
         }
     });
 }
-
-showItems();
-updateSavedCount();
 
 const readMoreBtn = document.getElementById("readMoreBtn");
 const moreText = document.getElementById("moreText");
@@ -171,3 +168,6 @@ if (contactForm && formMessage) {
         }
     });
 }
+
+showItems();
+updateSavedCount();
