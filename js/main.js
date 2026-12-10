@@ -1,7 +1,10 @@
 const tourList = document.getElementById("tourList");
 const itemCount = document.getElementById("itemCount");
+const searchBox = document.getElementById("searchBox");
+const filters = document.querySelectorAll(".filter-btn");
 
-// Format the price of a menu item
+let selectedCategory = "All";
+
 function getPrice(price) {
     return "$" + price.toFixed(2);
 }
@@ -27,13 +30,42 @@ function showItems() {
 
     tourList.innerHTML = "";
 
-    for (let i = 0; i < items.length; i++) {
-        tourList.innerHTML += createCard(items[i]);
+    const searchText = searchBox ? searchBox.value.toLowerCase() : "";
+
+    const filteredItems = items.filter(function(item) {
+        const matchesCategory =
+            selectedCategory === "All" || item.category === selectedCategory;
+
+        const matchesSearch =
+            item.title.toLowerCase().includes(searchText);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    for (let i = 0; i < filteredItems.length; i++) {
+        tourList.innerHTML += createCard(filteredItems[i]);
     }
 
     if (itemCount) {
-        itemCount.textContent = "Showing " + items.length + " items";
+        itemCount.textContent = "Showing " + filteredItems.length + " items";
     }
+}
+
+filters.forEach(function(button) {
+    button.addEventListener("click", function() {
+        selectedCategory = button.dataset.category;
+
+        filters.forEach(function(filter) {
+            filter.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        showItems();
+    });
+});
+
+if (searchBox) {
+    searchBox.addEventListener("input", showItems);
 }
 
 showItems();
