@@ -26,7 +26,7 @@ Technologies
 - Bootstrap 6.0.0-alpha.1
 
 Image Credits
-Menu and cafe images are from Unsplash.
+Menu and cafe images are from Unsplash. They have been downloaded and added to the images folder.
 
 Ai Usage
 Ai was used to review the finished code. AI also provided slight formatting changes and some small code changes.
