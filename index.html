@@ -3,26 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Cafe</title>
+    <title>Campus Cafe - Home</title>
 
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
 <body>
 
-    <header class="container py-3">
-        <h1>Campus Cafe</h1>
+    <header>
+        <nav class="navbar container">
+            <a class="navbar-brand" href="index.html">Campus Cafe</a>
+
+            <div class="nav-links">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="detail.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="nav-buttons">
+                <button id="themeBtn" class="btn-solid theme-primary"
+                    type="button" aria-pressed="false">
+                    Dark Mode
+                </button>
+
+                <span>Saved: <span id="savedCount">0</span></span>
+            </div>
+        </nav>
     </header>
 
-    <main class="container py-4">
-        <section class="p-4 rounded">
-            <h2>Welcome to Campus Cafe</h2>
+    <main class="container">
+
+        <section class="hero">
+            <h1>Welcome to Campus Cafe!</h1>
             <p>Find coffee, snacks, and meals for your day on campus.</p>
+            <a href="#menu" class="btn-solid theme-primary">View Menu</a>
         </section>
+
+        <section id="menu" class="menu-section">
+            <h2>Our Menu</h2>
+            <p>Take a look at what we have available.</p>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="All" type="button">All</button>
+                <button class="filter-btn" data-category="Drinks" type="button">Drinks</button>
+                <button class="filter-btn" data-category="Snacks" type="button">Snacks</button>
+                <button class="filter-btn" data-category="Meals" type="button">Meals</button>
+            </div>
+
+            <div class="search-area">
+                <label for="searchBox">Search menu items:</label>
+                <input type="search" id="searchBox" placeholder="Search by name...">
+            </div>
+
+            <p id="itemCount">Showing 0 items</p>
+
+            <div id="tourList" class="menu-grid">
+                <!-- JavaScript will add menu cards here -->
+            </div>
+        </section>
+
     </main>
 
-    <footer class="container py-3">
+    <footer class="footer-content">
         <p>&copy; 2026 Campus Cafe</p>
+        <div>
+            <a href="detail.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
     </footer>
 
 </body>
