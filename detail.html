@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Cafe - About</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar container">
+            <a class="navbar-brand" href="index.html">Campus Cafe</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="detail.html" aria-current="page">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <button id="themeBtn" class="btn-solid theme-primary"
+                type="button" aria-pressed="false">
+                Dark Mode
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <h1>About Campus Cafe</h1>
+            <p>Learn more about our cafe and what we offer.</p>
+        </section>
+
+        <div class="detail-layout">
+
+            <section>
+                <h2>Welcome to Our Cafe</h2>
+
+                <p>
+                    Campus Cafe is a place where students can enjoy
+                    coffee, snacks, and meals during their busy day.
+                    We offer a simple menu with something for everyone.
+                </p>
+
+                <img class="detail-image"
+                    src="https://images.unsplash.com/photo-1442512595331-e89e73853f31"
+                    alt="Coffee being prepared in a cafe">
+
+                <h2>What We Offer</h2>
+
+                <p>
+                    Our menu includes hot and cold drinks, freshly
+                    prepared snacks, and filling meals.
+                </p>
+
+                <div id="moreText" hidden>
+                    <p>
+                        Campus Cafe is designed to give students a
+                        comfortable place to take a break, study,
+                        or grab something to eat between classes.
+                    </p>
+                </div>
+
+                <button id="readMoreBtn" class="btn-solid theme-primary"
+                    type="button" aria-expanded="false">
+                    Read More
+                </button>
+
+                <h2>Frequently Asked Questions</h2>
+
+                <div class="accordion">
+                    <details class="accordion-item">
+                        <summary>Where is Campus Cafe?</summary>
+                        <p>Campus Cafe is located on campus.</p>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>What food do you offer?</summary>
+                        <p>We offer drinks, snacks, and meals.</p>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Can I contact the cafe?</summary>
+                        <p>Yes. You can use our contact page.</p>
+                    </details>
+                </div>
+            </section>
+
+            <aside class="info-box">
+                <h2>Quick Information</h2>
+                <p><strong>Type:</strong> Campus Cafe</p>
+                <p><strong>Menu:</strong> Drinks, snacks, and meals</p>
+                <p><strong>Location:</strong> University campus</p>
+                <p><strong>Menu Items:</strong> 8</p>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="footer-content">
+        <p>&copy; 2026 Campus Cafe</p>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+
+</body>
+</html>

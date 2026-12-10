@@ -125,3 +125,22 @@ if (themeBtn) {
 
 showItems();
 updateSavedCount();
+
+const readMoreBtn = document.getElementById("readMoreBtn");
+const moreText = document.getElementById("moreText");
+
+if (readMoreBtn && moreText) {
+    readMoreBtn.addEventListener("click", function() {
+        const isHidden = moreText.hidden;
+
+        moreText.hidden = !isHidden;
+
+        if (isHidden) {
+            readMoreBtn.textContent = "Show Less";
+            readMoreBtn.setAttribute("aria-expanded", "true");
+        } else {
+            readMoreBtn.textContent = "Read More";
+            readMoreBtn.setAttribute("aria-expanded", "false");
+        }
+    });
+}
