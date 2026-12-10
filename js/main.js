@@ -1,3 +1,5 @@
+// Ai was used to fix some small problems in this code and understand some parts of javascript that I did not understand
+
 const tourList = document.getElementById("tourList");
 const itemCount = document.getElementById("itemCount");
 const searchBox = document.getElementById("searchBox");
@@ -8,10 +10,12 @@ const themeBtn = document.getElementById("themeBtn");
 let selectedCategory = "All";
 let savedItems = [];
 
+// changes price into something that looks nicer
 function getPrice(price) {
     return "$" + price.toFixed(2);
 }
 
+// makes the html for the menu card
 function createCard(item) {
     const isSaved = savedItems.includes(item.id);
 
@@ -35,6 +39,7 @@ function createCard(item) {
     `;
 }
 
+// shows the menu items and checks if they match the selected category and search text
 function showItems() {
     if (!tourList || typeof items === "undefined") {
         return;
@@ -63,6 +68,7 @@ function showItems() {
     }
 }
 
+// updates the saved items count in the header
 function updateSavedCount() {
     if (savedCount) {
         savedCount.textContent = savedItems.length;
