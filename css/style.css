@@ -179,3 +179,16 @@ input:focus-visible {
         gap: 10px;
     }
 }
+
+.save-btn {
+    background-color: white;
+    color: var(--main-colour);
+    border: 1px solid var(--main-colour);
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background-color: #e8d8c8;
+}

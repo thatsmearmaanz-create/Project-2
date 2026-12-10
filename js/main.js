@@ -2,14 +2,20 @@ const tourList = document.getElementById("tourList");
 const itemCount = document.getElementById("itemCount");
 const searchBox = document.getElementById("searchBox");
 const filters = document.querySelectorAll(".filter-btn");
+const savedCount = document.getElementById("savedCount");
+const themeBtn = document.getElementById("themeBtn");
 
 let selectedCategory = "All";
+let savedItems = [];
 
+// Format the price of a menu item
 function getPrice(price) {
     return "$" + price.toFixed(2);
 }
 
 function createCard(item) {
+    const isSaved = savedItems.includes(item.id);
+
     return `
         <article class="menu-card">
             <img src="${item.image}" alt="${item.title}">
@@ -18,13 +24,20 @@ function createCard(item) {
                 <h3>${item.title}</h3>
                 <p>${item.description}</p>
                 <p><strong>${getPrice(item.price)}</strong></p>
+
+                <div class="card-buttons">
+                    <a class="btn-solid theme-primary" href="detail.html">Details</a>
+                    <button class="save-btn" type="button" data-id="${item.id}">
+                        ${isSaved ? "Saved" : "Save"}
+                    </button>
+                </div>
             </div>
         </article>
     `;
 }
 
 function showItems() {
-    if (!tourList) {
+    if (!tourList || typeof items === "undefined") {
         return;
     }
 
@@ -51,6 +64,12 @@ function showItems() {
     }
 }
 
+function updateSavedCount() {
+    if (savedCount) {
+        savedCount.textContent = savedItems.length;
+    }
+}
+
 filters.forEach(function(button) {
     button.addEventListener("click", function() {
         selectedCategory = button.dataset.category;
@@ -68,4 +87,41 @@ if (searchBox) {
     searchBox.addEventListener("input", showItems);
 }
 
+if (tourList) {
+    tourList.addEventListener("click", function(event) {
+        if (event.target.classList.contains("save-btn")) {
+            const itemId = Number(event.target.dataset.id);
+
+            if (savedItems.includes(itemId)) {
+                savedItems = savedItems.filter(function(id) {
+                    return id !== itemId;
+                });
+            } else {
+                savedItems.push(itemId);
+            }
+
+            updateSavedCount();
+            showItems();
+        }
+    });
+}
+
+if (themeBtn) {
+    themeBtn.addEventListener("click", function() {
+        const page = document.documentElement;
+        const isDark = page.getAttribute("data-bs-theme") === "dark";
+
+        if (isDark) {
+            page.setAttribute("data-bs-theme", "light");
+            themeBtn.textContent = "Dark Mode";
+            themeBtn.setAttribute("aria-pressed", "false");
+        } else {
+            page.setAttribute("data-bs-theme", "dark");
+            themeBtn.textContent = "Light Mode";
+            themeBtn.setAttribute("aria-pressed", "true");
+        }
+    });
+}
+
 showItems();
+updateSavedCount();
