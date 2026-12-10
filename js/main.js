@@ -144,3 +144,30 @@ if (readMoreBtn && moreText) {
         }
     });
 }
+
+const messageBox = document.getElementById("message");
+const characterCount = document.getElementById("characterCount");
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+if (messageBox && characterCount) {
+    messageBox.addEventListener("input", function() {
+        characterCount.textContent =
+            messageBox.value.length + " / 300 characters";
+    });
+}
+
+if (contactForm && formMessage) {
+    contactForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        formMessage.textContent =
+            "Thanks! Your message is ready.";
+
+        contactForm.reset();
+
+        if (characterCount) {
+            characterCount.textContent = "0 / 300 characters";
+        }
+    });
+}

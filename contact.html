@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Cafe - Contact</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar container">
+            <a class="navbar-brand" href="index.html">Campus Cafe</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="detail.html">About</a>
+                <a href="contact.html" aria-current="page">Contact</a>
+            </div>
+
+            <button id="themeBtn" class="btn-solid theme-primary"
+                type="button" aria-pressed="false">
+                Dark Mode
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <h1>Contact Us</h1>
+            <p>Have a question? Send us a message.</p>
+        </section>
+
+        <section class="contact-box">
+
+            <form id="contactForm">
+
+                <div class="form-row">
+                    <div>
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+
+                    <div>
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div>
+                    <label for="topic">Topic</label>
+                    <select id="topic" name="topic" required>
+                        <option value="">Choose a topic</option>
+                        <option value="Menu">Menu question</option>
+                        <option value="Feedback">Feedback</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message"
+                        maxlength="300" rows="5" required></textarea>
+                    <p id="characterCount">0 / 300 characters</p>
+                </div>
+
+                <div class="consent-area">
+                    <input type="checkbox" id="consent" name="consent" required>
+                    <label for="consent">
+                        I agree to submit this message.
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-solid theme-primary">
+                    Send Message
+                </button>
+
+                <p id="formMessage" role="status"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="footer-content">
+        <p>&copy; 2026 Campus Cafe</p>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="detail.html">About</a>
+        </div>
+    </footer>
+
+</body>
+</html>
